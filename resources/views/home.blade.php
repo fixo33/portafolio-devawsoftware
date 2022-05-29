@@ -239,10 +239,10 @@
     {{-- CONTACT --}}
     {{-- <h2>Contacto</h2> --}}
     {{-- script jquery --}}
-    <script src="{{asset('js/jquery.js')}}"></script>
-    <script src="{{asset("js/particles/particles.min.js")}}"></script>
-    <script src="{{asset("js/blast.js")}}"></script>
-    <script src="{{asset("js/frontend.js")}}"></script>
+    <script src="{{ asset('js/jquery.js')}}"></script>
+    <script src="{{ asset("js/particles/particles.min.js")}}"></script>
+    <script src="{{ asset("js/blast.js")}}"></script>
+    <script src="{{ asset("js/frontend.js")}}"></script>
     <script>
         /* particlesJS.load(@dom-id, @path-json, @callback (optional)); */
         particlesJS.load('particle', '{{ asset('js/particles/particles.json') }}', function() {
