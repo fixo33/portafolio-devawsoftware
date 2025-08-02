@@ -1,38 +1,19 @@
 .animated {
-  -webkit-animation-duration: 1s;
   animation-duration: 1s;
-  -webkit-animation-fill-mode: both;
   animation-fill-mode: both;
 }
 
 .animated.infinite {
-  -webkit-animation-iteration-count: infinite;
   animation-iteration-count: infinite;
 }
 
 .animated.hinge {
-  -webkit-animation-duration: 2s;
   animation-duration: 2s;
 }
 
 .animated.flip {
-  -webkit-backface-visibility: visible;
   backface-visibility: visible;
-  -webkit-animation-name: flip;
   animation-name: flip;
-}
-
-@-webkit-keyframes rotateIn {
-  0% {
-    transform-origin: center;
-    transform: rotate3d(0, 0, 1, -200deg);
-    opacity: 0;
-  }
-  100% {
-    transform-origin: center;
-    transform: none;
-    opacity: 1;
-  }
 }
 
 @keyframes rotateIn {
@@ -48,35 +29,7 @@
   }
 }
 .rotateIn {
-  -webkit-animation-name: rotateIn;
   animation-name: rotateIn;
-}
-
-@-webkit-keyframes bounceIn {
-  0%, 100%, 20%, 40%, 60%, 80% {
-    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  0% {
-    opacity: 0;
-    transform: scale3d(0.3, 0.3, 0.3);
-  }
-  20% {
-    transform: scale3d(1.1, 1.1, 1.1);
-  }
-  40% {
-    transform: scale3d(0.9, 0.9, 0.9);
-  }
-  60% {
-    opacity: 1;
-    transform: scale3d(1.03, 1.03, 1.03);
-  }
-  80% {
-    transform: scale3d(0.97, 0.97, 0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: scale3d(1, 1, 1);
-  }
 }
 @keyframes bounceIn {
   0%, 100%, 20%, 40%, 60%, 80% {
@@ -105,34 +58,8 @@
   }
 }
 .bounceIn {
-  -webkit-animation-name: bounceIn;
   animation-name: bounceIn;
-  -webkit-animation-duration: 0.75s;
   animation-duration: 0.75s;
-}
-
-@-webkit-keyframes rubberBand {
-  0% {
-    transform: scale3d(1, 1, 1);
-  }
-  30% {
-    transform: scale3d(1.25, 0.75, 1);
-  }
-  40% {
-    transform: scale3d(0.75, 1.25, 1);
-  }
-  50% {
-    transform: scale3d(1.15, 0.85, 1);
-  }
-  65% {
-    transform: scale3d(0.95, 1.05, 1);
-  }
-  75% {
-    transform: scale3d(1.05, 0.95, 1);
-  }
-  100% {
-    transform: scale3d(1, 1, 1);
-  }
 }
 @keyframes rubberBand {
   0% {
@@ -158,11 +85,8 @@
   }
 }
 .rubberBand {
-  -webkit-animation-name: rubberBand;
   animation-name: rubberBand;
-  -webkit-animation-duration: 1s;
   animation-duration: 1s;
-  -webkit-animation-fill-mode: ease-out;
   animation-fill-mode: ease-out;
 }
 
@@ -288,7 +212,6 @@ nav a {
 }
 
 .logo-c {
-  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
   position: relative;
@@ -401,7 +324,6 @@ main {
   left: 0;
   right: 0;
   margin: auto;
-  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
   top: 10rem;
@@ -484,7 +406,7 @@ main {
 .portfolio-area .main-area .items {
   display: grid;
   /* grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); */
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   grid-gap: 20px;
   justify-content: center;
   align-items: center;
@@ -494,15 +416,23 @@ main {
   /* min-height: 200px; */
   /* padding: 50px; */
   /* min-width: 17rem; */
-  min-height: 15rem;
+  height: 20rem;
   overflow: hidden;
+  position: relative;
+}
+.portfolio-area .main-area .items .card-item img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: fill;
+     object-fit: fill;
 }
 .portfolio-area .main-area .items .card-item:hover .card-item-content {
   transform: translateY(0%);
 }
 .portfolio-area .main-area .items .card-item-content {
   background-color: var(--secondary-color);
-  height: 15rem;
+  width: 100%;
+  height: 100%;
   transition: 0.2s linear;
   transform: translateY(-100%);
   display: flex;
@@ -510,6 +440,9 @@ main {
   justify-content: space-evenly;
   flex-direction: column;
   color: var(--fifth-color);
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 .portfolio-area .main-area .items .card-item-content ul li {
   list-style: none;
@@ -517,6 +450,18 @@ main {
   position: relative;
   background-color: var(--fourth-color);
   padding: 7px;
+  border-radius: 5px;
+}
+.portfolio-area .main-area .items .card-item-content a {
+  color: var(--fifth-color);
+  text-decoration: none;
+  padding: 8px;
+  background-color: var(--fourth-color);
+  border-radius: 7px;
+  transition: 0.2s linear;
+}
+.portfolio-area .main-area .items .card-item-content a:hover {
+  box-shadow: var(--fourth-color) 0px 0px 20px;
 }
 
 .contact-area .contact-info {
@@ -599,11 +544,6 @@ main {
   font-size: 15px;
   font-family: Arial, Helvetica, sans-serif;
 }
-.form-area input:-ms-input-placeholder, .form-area textarea:-ms-input-placeholder {
-  /* color: var(--fifth-color); */
-  font-size: 15px;
-  font-family: Arial, Helvetica, sans-serif;
-}
 .form-area input,
 .form-area textarea,
 .form-area input::placeholder,
@@ -659,7 +599,6 @@ main {
   font-size: 100px;
   -webkit-user-select: none;
      -moz-user-select: none;
-      -ms-user-select: none;
           user-select: none;
   line-height: 1.2;
   opacity: 0;
@@ -691,11 +630,9 @@ main {
   .content {
     width: 90%;
   }
-
   .letter {
     font-size: 50px;
   }
-
   nav {
     margin: 0;
   }
@@ -735,7 +672,6 @@ main {
   nav.navbar-responsive ul li.active a {
     color: var(--fifth-color);
   }
-
   .about-area .info {
     grid-template-columns: 1fr;
   }
@@ -745,8 +681,8 @@ main {
     grid-template-columns: 1fr;
   }
   .contact-area .form-contact :nth-child(3),
-.contact-area .form-contact :nth-child(4),
-.contact-area .form-contact :nth-child(5) {
+  .contact-area .form-contact :nth-child(4),
+  .contact-area .form-contact :nth-child(5) {
     grid-column: 1;
   }
 }

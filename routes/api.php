@@ -57,4 +57,4 @@ Route::post('profile', [UserController::class, 'update'])->middleware('auth:sanc
 
 Route::post('change-password', [UserController::class, 'changePassword'])->middleware('auth:sanctum');
 
-Route::post('contact', [UserController::class, 'contact'])->middleware('auth:sanctum');
+Route::post('contact', [UserController::class, 'contact']);

@@ -19,6 +19,10 @@ Route::get('/', function () {
     return view('home', compact('user'));
 });
 
+Route::get('/tailwind-example/', function () {
+    return view('tailwind-example');
+})->name('tailwind.example');
+
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard')->prefix('admin');

@@ -92,7 +92,26 @@ class UserController extends Controller
             'message' => ['string'],
         ]);
 
-        Mail::to('devawsoftware@gmail.com')->send(new ContactMail($request->all()));
+        try {
+            Mail::to('devawsoftware@gmail.com')->send(new ContactMail($request->all()));
+            //code...
+        } catch (\Throwable $th) {
+            //throw $th;
+            return response()->json([
+                'message' => 'Error sending email!',
+                'error' => $th
+            ], 500);
+        }
+
+        /*
+        \Illuminate\Support\Facades\Mail::to('devawsoftware@gmail.com')->
+        send(new \App\Mail\ContactMail([
+        "name" => "jon",
+        "email" => "jon@mail.com",
+        "subject" => "contact",
+        "message" => "hola"
+        ]));
+        */
 
         return response()->json([
             'message' => 'Email sent successfully!',

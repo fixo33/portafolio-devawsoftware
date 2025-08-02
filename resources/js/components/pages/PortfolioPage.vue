@@ -23,7 +23,7 @@ export default {
                 image: null,
                 url_image: null,
                 target: "_blank",
-                category_id: "",
+                category_id: "1",
                 skills: [],
             },
             categories: [],

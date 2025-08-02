@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Portfolio</title>
+    <link rel="stylesheet" href="{{asset('css/app.css')}}">
     <link rel="stylesheet" href="{{asset('css/styles.css')}}">
     <link rel="stylesheet" href="{{asset('vendor/fontawesome-free/css/all.min.css')}}">
     <style>
@@ -84,11 +85,11 @@
                 </div>
                 <div class="main-area">
                     <div class="info">
-                        <div class="info-description">My name is Fabian Silva, I am a web developer from Guayaquil, Ecuador. I have experience building and customizing websites made in Laravel and other tenologies.</div>
+                        <div class="info-description">My name is Fabian, I am a web developer from Guayaquil, Ecuador. I have experience building and customizing websites made in Laravel and other tenologies.</div>
                         <div class="info-content">
                             <h2>Personal Info</h2>
                             <div class="info-item">
-                                <h3>Name : <span>Fabian Silva</span></h3>
+                                <h3>Name : <span>Fabian</span></h3>
                             </div>
                             <div class="info-item">
                                 <h3>Freelance : <span>Available</span></h3>
@@ -103,7 +104,7 @@
                                 <h3>Language : <span>Spanish, English</span></h3>
                             </div>
                             <div class="info-item">
-                                <h3>Experience : <span>2 Years</span></h3>
+                                <h3>Experience : <span>5 Years</span></h3>
                             </div>
                         </div>
                     </div>
@@ -139,35 +140,20 @@
                 </div>
                 <div class="main-area">
                     <div class="items">
-                        <div class="card-item">
-                            <div></div>
+                        @foreach($user->portfolios as $portfolio)
+                        <div class="card-item rounded-lg">
+                            <img src="{{$portfolio->image}}" alt="{{$portfolio->name}}">
                             <div class="card-item-content">
-                                {{-- title --}}
-                                <h3>BLOG</h3>
+                                <h3>{{$portfolio->title}}</h3>
                                 <ul>
-                                    <li>HTML</li>
-                                    <li>CSS</li>
-                                    <li>VUEJS</li>
-                                    <li>LARAVEL</li>
+                                    @foreach ($portfolio->skills as $skill)
+                                    <li>{{$skill->name}}</li>
+                                    @endforeach
                                 </ul>
+                                <a href="{{$portfolio->link}}" target="{{$portfolio->target}}">View</a>
                             </div>
                         </div>
-                        <div class="card-item">
-                            <div></div>
-                            <div class="card-item-content"></div>
-                        </div>
-                        <div class="card-item">
-                            <div></div>
-                            <div class="card-item-content"></div>
-                        </div>
-                        <div class="card-item">
-                            <div></div>
-                            <div class="card-item-content"></div>
-                        </div>
-                        <div class="card-item">
-                            <div></div>
-                            <div class="card-item-content"></div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -213,10 +199,6 @@
             @foreach($user->socials as $social)
                 <a href="{{$social->link}}" target="_blank" class="{{$social->class_name}}"></a>
             @endforeach
-            {{-- <a href="https://www.facebook.com/fabian.silva.9" target="_blank" class="fab fa-facebook-f"></a>
-            <a href="https://www.instagram.com/fabian_silva_/" target="_blank" class="fab fa-instagram"></a>
-            <a href="https://www.linkedin.com/in/fabian-silva-a8a8b5184/" target="_blank" class="fab fa-linkedin-in"></a>
-            <a href="https://www.linkedin.com/in/fabian-silva-a8a8b5184/" target="_blank" class="fab fa-github"></a> --}}
         </div>
         <div class="copyright">
             <p>{{ date('Y') }} &copy; All Rights Reserved</p>

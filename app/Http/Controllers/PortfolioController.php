@@ -53,6 +53,10 @@ class PortfolioController extends Controller
         $portfolio = new Portfolio($request->all());
         $portfolio->user_id = auth()->user()->id;
 
+        if (!$request->catetory_id) {
+            $portfolio->category_id = 1;
+        }
+
         if ($request->file('image')) {
             $file = $request->file('image');
             $name = 'mp_'.time().'.'.$file->getClientOriginalExtension();
@@ -104,7 +108,7 @@ class PortfolioController extends Controller
     {
         $portfolio = Portfolio::find($portfolio->id);
         $portfolio->preventAttrSet = true;
-        $full_path = public_path('images/skill/').$portfolio->image;
+        $full_path = public_path('images/portfolio/').$portfolio->image;
 
         $portfolio->skills()->sync(explode(",",$request->skills));
         $portfolio->update($request->all());
