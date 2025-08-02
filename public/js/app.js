@@ -24665,7 +24665,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       portfolio: _defineProperty(_defineProperty(_defineProperty({
         id: "",
         title: "",
+        description: "",
+        // NUEVO: Campo de descripción
         link: "",
+        github_repo: "",
+        // NUEVO: Campo de repositorio GitHub
         target: "",
         image: null,
         url_image: null
@@ -24684,16 +24688,38 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         title: "Title",
         key: "title",
         type: "text"
-      }],
+      }, {
+        title: "Description",
+        key: "description",
+        type: "text"
+      },
+      // NUEVO: Columna de descripción
+      {
+        title: "GitHub",
+        key: "github_repo",
+        type: "link"
+      } // NUEVO: Columna de GitHub
+      ],
       formCols: [{
         name: "title",
         title: "Title",
         text: "text"
       }, {
+        name: "description",
+        title: "Description",
+        text: "textarea"
+      },
+      // NUEVO: Campo de descripción como textarea
+      {
         name: "link",
         title: "Project Link",
         text: "text"
-      }]
+      }, {
+        name: "github_repo",
+        title: "GitHub Repository",
+        text: "text"
+      } // NUEVO: Campo de GitHub
+      ]
     };
   },
   watch: {
@@ -26288,8 +26314,13 @@ var _hoisted_2 = {
   role: "row"
 };
 var _hoisted_3 = ["src"];
-var _hoisted_4 = ["onClick"];
-var _hoisted_5 = ["onClick"];
+var _hoisted_4 = ["href"];
+var _hoisted_5 = {
+  key: 2,
+  "class": "text-muted"
+};
+var _hoisted_6 = ["onClick"];
+var _hoisted_7 = ["onClick"];
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("table", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("thead", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("tr", _hoisted_2, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($props.columns, function (header) {
     return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("th", {
@@ -26305,8 +26336,15 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         key: 0,
         src: item[h.key],
         width: "50"
-      }, null, 8 /* PROPS */, _hoisted_3)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-        key: 1
+      }, null, 8 /* PROPS */, _hoisted_3)) : h.type == 'link' && item[h.key] ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("a", {
+        key: 1,
+        href: item[h.key],
+        target: "_blank",
+        "class": "btn btn-sm btn-outline-primary"
+      }, _toConsumableArray(_cache[1] || (_cache[1] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("i", {
+        "class": "fab fa-github"
+      }, null, -1 /* CACHED */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Ver ", -1 /* CACHED */)])), 8 /* PROPS */, _hoisted_4)) : h.type == 'link' && !item[h.key] ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_5, " No disponible ")) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+        key: 3
       }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(item[h.key]), 1 /* TEXT */)], 64 /* STABLE_FRAGMENT */))]);
     }), 128 /* KEYED_FRAGMENT */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("td", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
       type: "button",
@@ -26314,17 +26352,17 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         return $props.editData(item);
       },
       "class": "btn btn-sm btn-info mr-1"
-    }, _toConsumableArray(_cache[1] || (_cache[1] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("i", {
+    }, _toConsumableArray(_cache[2] || (_cache[2] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("i", {
       "class": "fa fa-pen"
-    }, null, -1 /* CACHED */)])), 8 /* PROPS */, _hoisted_4), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    }, null, -1 /* CACHED */)])), 8 /* PROPS */, _hoisted_6), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
       type: "button",
       onClick: function onClick($event) {
         return $props.deleteData(item.id);
       },
       "class": "btn btn-sm btn-danger"
-    }, _toConsumableArray(_cache[2] || (_cache[2] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("i", {
+    }, _toConsumableArray(_cache[3] || (_cache[3] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("i", {
       "class": "fa fa-trash"
-    }, null, -1 /* CACHED */)])), 8 /* PROPS */, _hoisted_5)])]);
+    }, null, -1 /* CACHED */)])), 8 /* PROPS */, _hoisted_7)])]);
   }), 128 /* KEYED_FRAGMENT */))])]);
 }
 

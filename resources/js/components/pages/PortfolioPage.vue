@@ -18,7 +18,9 @@ export default {
             portfolio: {
                 id: "",
                 title: "",
+                description: "", // NUEVO: Campo de descripción
                 link: "",
+                github_repo: "", // NUEVO: Campo de repositorio GitHub
                 target: "",
                 image: null,
                 url_image: null,
@@ -33,10 +35,14 @@ export default {
                 { title: "#", key: "id" },
                 { title: "Image", key: "image", type: "image" },
                 { title: "Title", key: "title", type: "text" },
+                { title: "Description", key: "description", type: "text" }, // NUEVO: Columna de descripción
+                { title: "GitHub", key: "github_repo", type: "link" }, // NUEVO: Columna de GitHub
             ],
             formCols: [
                 { name: "title", title: "Title", text: "text" },
+                { name: "description", title: "Description", text: "textarea" }, // NUEVO: Campo de descripción como textarea
                 { name: "link", title: "Project Link", text: "text" },
+                { name: "github_repo", title: "GitHub Repository", text: "text" }, // NUEVO: Campo de GitHub
             ],
         };
     },

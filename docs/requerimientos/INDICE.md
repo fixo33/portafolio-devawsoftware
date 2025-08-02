@@ -29,10 +29,11 @@
 
 ### Frontend (Vue.js)
 
-4. **[Tarea 4: Panel de Administración](tarea-04-admin-panel.md)**
+4. ✅ **[Tarea 4: Panel de Administración](tarea-04-admin-panel-COMPLETADA.md)** - **COMPLETADA**
    - Actualizar componente `PortfolioPage.vue`
    - Estimación: 1.5 días
    - Dependencias: Tarea 1, Tarea 2, Tarea 3
+   - **Fecha de completado**: 2 de agosto de 2025
 
 5. **[Tarea 5: Diseño de Tarjetas](tarea-05-diseno-tarjetas.md)**
    - Rediseñar tarjetas con Tailwind CSS
@@ -66,19 +67,19 @@
 ✅ Día 1: Tarea 1 (Base de Datos) - COMPLETADA
 ✅ Día 1.5: Tarea 2 (Modelo) - COMPLETADA
 ✅ Día 2.5: Tarea 3 (Controlador) - COMPLETADA
-Día 4: Tarea 4 (Panel Admin)
+✅ Día 4: Tarea 4 (Panel Admin) - COMPLETADA
 Día 5: Tarea 5 (Diseño Tarjetas)
 ```
 
 **Total**: 5 días  
-**Progreso**: 3/5 tareas completadas (60%)
+**Progreso**: 4/5 tareas completadas (80%)
 
 ## 🔍 Criterios de Aceptación
 
 - ✅ Migraciones ejecutadas correctamente
 - ✅ Modelo actualizado con nuevos campos
 - ✅ Controlador maneja nuevos campos
-- [ ] Panel de administración incluye nuevos campos
+- ✅ Panel de administración incluye nuevos campos
 - [ ] Tarjetas rediseñadas con Tailwind CSS
 - [ ] Botones aparecen condicionalmente
 - [ ] Diseño responsive

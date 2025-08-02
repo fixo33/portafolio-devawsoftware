@@ -28,6 +28,17 @@ export default {
                         width="50"
                         v-if="h.type == 'image'"
                     />
+                    <a
+                        v-else-if="h.type == 'link' && item[h.key]"
+                        :href="item[h.key]"
+                        target="_blank"
+                        class="btn btn-sm btn-outline-primary"
+                    >
+                        <i class="fab fa-github"></i> Ver
+                    </a>
+                    <span v-else-if="h.type == 'link' && !item[h.key]" class="text-muted">
+                        No disponible
+                    </span>
                     <template v-else>
                         {{ item[h.key] }}
                     </template>
