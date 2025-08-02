@@ -140,54 +140,31 @@
                     <h2><span>My</span> Portfolio</h2>
                 </div>
                 <div class="main-area">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="items">
                         @foreach($user->portfolios as $portfolio)
-                        <div class="group relative overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
-                            <!-- Imagen -->
-                            <div class="aspect-video overflow-hidden">
-                                <img src="{{$portfolio->image}}" 
-                                     alt="{{$portfolio->title}}" 
-                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
-                            </div>
-                            
-                            <!-- Overlay con contenido -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
-                                    <!-- Título -->
-                                    <h3 class="text-xl font-bold mb-2">{{$portfolio->title}}</h3>
-                                    
-                                    <!-- Descripción -->
-                                    @if($portfolio->description)
-                                    <p class="text-sm text-gray-200 mb-3 line-clamp-2">{{$portfolio->description}}</p>
+                        <div class="card-item">
+                            <img src="{{$portfolio->image}}" alt="{{$portfolio->title}}">
+                            <div class="card-item-content">
+                                <h3>{{$portfolio->title}}</h3>
+                                
+                                @if($portfolio->description)
+                                <p>{{$portfolio->description}}</p>
+                                @endif
+                                
+                                <ul>
+                                    @foreach ($portfolio->skills as $skill)
+                                    <li>{{$skill->name}}</li>
+                                    @endforeach
+                                </ul>
+                                
+                                <div>
+                                    @if($portfolio->link && $portfolio->link !== '#')
+                                    <a href="{{$portfolio->link}}" target="{{$portfolio->target}}">View</a>
                                     @endif
                                     
-                                    <!-- Skills -->
-                                    <div class="flex flex-wrap gap-2 mb-4">
-                                        @foreach ($portfolio->skills as $skill)
-                                        <span class="inline-block px-2 py-1 text-xs bg-blue-500/80 rounded-full">{{$skill->name}}</span>
-                                        @endforeach
-                                    </div>
-                                    
-                                    <!-- Botones -->
-                                    <div class="flex gap-2">
-                                        @if($portfolio->link && $portfolio->link !== '#')
-                                        <a href="{{$portfolio->link}}" 
-                                           target="{{$portfolio->target}}" 
-                                           class="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors">
-                                            <span class="iconify mr-2" data-icon="mdi:open-in-new" data-width="16" data-height="16"></span>
-                                            View
-                                        </a>
-                                        @endif
-                                        
-                                        @if($portfolio->github_repo)
-                                        <a href="{{$portfolio->github_repo}}" 
-                                           target="_blank" 
-                                           class="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-gray-800 rounded-lg hover:bg-gray-900 transition-colors">
-                                            <span class="iconify mr-2" data-icon="mdi:github" data-width="16" data-height="16"></span>
-                                            GitHub
-                                        </a>
-                                        @endif
-                                    </div>
+                                    @if($portfolio->github_repo)
+                                    <a href="{{$portfolio->github_repo}}" target="_blank">GitHub</a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
