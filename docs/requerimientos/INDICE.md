@@ -9,10 +9,11 @@
 
 ### Backend (Laravel)
 
-1. **[Tarea 1: Base de Datos](tarea-01-base-datos.md)**
+1. ✅ **[Tarea 1: Base de Datos](tarea-01-base-datos.md)** - **COMPLETADA**
    - Crear migración para campos `description` y `github_repo`
    - Estimación: 1 día
    - Dependencias: Ninguna
+   - **Fecha de completado**: 2 de agosto de 2025
 
 2. **[Tarea 2: Modelo Portfolio](tarea-02-modelo-portfolio.md)**
    - Actualizar array `$fillable` del modelo
@@ -39,7 +40,7 @@
 ## 📁 Archivos a Modificar
 
 ### Base de Datos
-- `database/migrations/[timestamp]_add_description_and_github_to_portfolios_table.php` (nuevo)
+- ✅ `database/migrations/2025_08_02_215524_add_description_and_github_to_portfolios_table.php` (completado)
 
 ### Backend
 - `app/Models/Portfolio.php`
@@ -60,18 +61,19 @@
 ## 📊 Cronograma
 
 ```
-Día 1: Tarea 1 (Base de Datos)
+✅ Día 1: Tarea 1 (Base de Datos) - COMPLETADA
 Día 1.5: Tarea 2 (Modelo)
 Día 2.5: Tarea 3 (Controlador)
 Día 4: Tarea 4 (Panel Admin)
 Día 5: Tarea 5 (Diseño Tarjetas)
 ```
 
-**Total**: 5 días
+**Total**: 5 días  
+**Progreso**: 1/5 tareas completadas (20%)
 
 ## 🔍 Criterios de Aceptación
 
-- [ ] Migraciones ejecutadas correctamente
+- ✅ Migraciones ejecutadas correctamente
 - [ ] Modelo actualizado con nuevos campos
 - [ ] Controlador maneja nuevos campos
 - [ ] Panel de administración incluye nuevos campos
