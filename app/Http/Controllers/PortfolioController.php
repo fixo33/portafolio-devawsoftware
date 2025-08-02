@@ -7,6 +7,16 @@ use App\Models\Portfolio;
 use App\Models\Skill;
 use Illuminate\Http\Request;
 
+/**
+ * Controlador para gestionar las operaciones CRUD de portfolios.
+ *
+ * Este controlador maneja la creación, lectura, actualización y eliminación
+ * de portfolios, incluyendo el manejo de imágenes y relaciones con categorías
+ * y habilidades.
+ *
+ * @author Fabian Silva <fabian.silva@consulti.ec>
+ * @version 1.0
+ */
 class PortfolioController extends Controller
 {
     /**
@@ -48,8 +58,34 @@ class PortfolioController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+    /**
+     * Almacena un nuevo portfolio en la base de datos.
+     *
+     * Este método crea un nuevo portfolio con los datos proporcionados,
+     * incluyendo título, descripción, enlaces, repositorio GitHub,
+     * imagen y relaciones con categorías y habilidades.
+     *
+     * @author Fabian Silva <fabian.silva@consulti.ec>
+     * @version 1.0
+     *
+     * @param Request $request Objeto Request con los datos del portfolio
+     * @return \Illuminate\Http\JsonResponse Respuesta JSON con el portfolio creado
+     */
     public function store(Request $request)
     {
+        // Validar los datos de entrada
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'link' => 'nullable|url',
+            'github_repo' => 'nullable|url',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'target' => 'required|in:_blank,_self',
+            'category_id' => 'required|exists:categories,id',
+            'skills' => 'nullable|array',
+            'skills.*' => 'exists:skills,id'
+        ]);
+
         $portfolio = new Portfolio($request->all());
         $portfolio->user_id = auth()->user()->id;
 
@@ -104,8 +140,35 @@ class PortfolioController extends Controller
      * @param  \App\Models\Portfolio  $portfolio
      * @return \Illuminate\Http\Response
      */
+    /**
+     * Actualiza un portfolio existente en la base de datos.
+     *
+     * Este método actualiza un portfolio con los datos proporcionados,
+     * incluyendo título, descripción, enlaces, repositorio GitHub,
+     * imagen y relaciones con categorías y habilidades.
+     *
+     * @author Fabian Silva <fabian.silva@consulti.ec>
+     * @version 1.0
+     *
+     * @param Request $request Objeto Request con los datos actualizados del portfolio
+     * @param Portfolio $portfolio Objeto Portfolio a actualizar
+     * @return \Illuminate\Http\JsonResponse Respuesta JSON con el portfolio actualizado
+     */
     public function update(Request $request, Portfolio $portfolio)
     {
+        // Validar los datos de entrada
+        $request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
+            'link' => 'nullable|url',
+            'github_repo' => 'nullable|url',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'target' => 'sometimes|required|in:_blank,_self',
+            'category_id' => 'sometimes|required|exists:categories,id',
+            'skills' => 'nullable|array',
+            'skills.*' => 'exists:skills,id'
+        ]);
+
         $portfolio = Portfolio::find($portfolio->id);
         $portfolio->preventAttrSet = true;
         $full_path = public_path('images/portfolio/').$portfolio->image;

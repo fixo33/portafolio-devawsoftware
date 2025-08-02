@@ -21,10 +21,11 @@
    - Dependencias: Tarea 1
    - **Fecha de completado**: 2 de agosto de 2025
 
-3. **[Tarea 3: Controlador](tarea-03-controlador.md)**
+3. ✅ **[Tarea 3: Controlador](tarea-03-controlador.md)** - **COMPLETADA**
    - Actualizar métodos `store()` y `update()`
    - Estimación: 1 día
    - Dependencias: Tarea 1, Tarea 2
+   - **Fecha de completado**: 2 de agosto de 2025
 
 ### Frontend (Vue.js)
 
@@ -45,7 +46,7 @@
 
 ### Backend
 - ✅ `app/Models/Portfolio.php` (completado)
-- `app/Http/Controllers/PortfolioController.php`
+- ✅ `app/Http/Controllers/PortfolioController.php` (completado)
 
 ### Frontend
 - `resources/js/components/pages/PortfolioPage.vue`
@@ -64,19 +65,19 @@
 ```
 ✅ Día 1: Tarea 1 (Base de Datos) - COMPLETADA
 ✅ Día 1.5: Tarea 2 (Modelo) - COMPLETADA
-Día 2.5: Tarea 3 (Controlador)
+✅ Día 2.5: Tarea 3 (Controlador) - COMPLETADA
 Día 4: Tarea 4 (Panel Admin)
 Día 5: Tarea 5 (Diseño Tarjetas)
 ```
 
 **Total**: 5 días  
-**Progreso**: 2/5 tareas completadas (40%)
+**Progreso**: 3/5 tareas completadas (60%)
 
 ## 🔍 Criterios de Aceptación
 
 - ✅ Migraciones ejecutadas correctamente
 - ✅ Modelo actualizado con nuevos campos
-- [ ] Controlador maneja nuevos campos
+- ✅ Controlador maneja nuevos campos
 - [ ] Panel de administración incluye nuevos campos
 - [ ] Tarjetas rediseñadas con Tailwind CSS
 - [ ] Botones aparecen condicionalmente
