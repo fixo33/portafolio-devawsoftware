@@ -90,6 +90,9 @@
   animation-fill-mode: ease-out;
 }
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 :root {
   --primary-color: #0d0c0c;
   --secondary-color: #1b1a1b;

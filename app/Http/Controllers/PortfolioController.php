@@ -82,8 +82,7 @@ class PortfolioController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'target' => 'required|in:_blank,_self',
             'category_id' => 'required|exists:categories,id',
-            'skills' => 'nullable|array',
-            'skills.*' => 'exists:skills,id'
+            'skills' => 'nullable|string',
         ]);
 
         $portfolio = new Portfolio($request->all());
@@ -103,7 +102,12 @@ class PortfolioController extends Controller
         }
 
         $portfolio->save();
-        $portfolio->skills()->sync($request->skills);
+        
+        // Procesar skills: convertir string a array si es necesario
+        if ($request->skills) {
+            $skills = is_array($request->skills) ? $request->skills : explode(",", $request->skills);
+            $portfolio->skills()->sync($skills);
+        }
 
         return response()->json([
             'message' => 'Skill created successfully!',
@@ -165,16 +169,20 @@ class PortfolioController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'target' => 'sometimes|required|in:_blank,_self',
             'category_id' => 'sometimes|required|exists:categories,id',
-            'skills' => 'nullable|array',
-            'skills.*' => 'exists:skills,id'
+            'skills' => 'nullable|string',
         ]);
 
         $portfolio = Portfolio::find($portfolio->id);
         $portfolio->preventAttrSet = true;
         $full_path = public_path('images/portfolio/').$portfolio->image;
 
-        $portfolio->skills()->sync(explode(",",$request->skills));
         $portfolio->update($request->all());
+        
+        // Procesar skills: convertir string a array si es necesario
+        if ($request->skills) {
+            $skills = is_array($request->skills) ? $request->skills : explode(",", $request->skills);
+            $portfolio->skills()->sync($skills);
+        }
 
         if ($request->file('image')) {
             if(file_exists($full_path) && $portfolio->image) {

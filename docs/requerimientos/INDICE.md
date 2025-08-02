@@ -35,10 +35,11 @@
    - Dependencias: Tarea 1, Tarea 2, Tarea 3
    - **Fecha de completado**: 2 de agosto de 2025
 
-5. **[Tarea 5: Diseño de Tarjetas](tarea-05-diseno-tarjetas.md)**
+5. ✅ **[Tarea 5: Diseño de Tarjetas](tarea-05-diseno-tarjetas-COMPLETADA.md)** - **COMPLETADA**
    - Rediseñar tarjetas con Tailwind CSS
    - Estimación: 1 día
    - Dependencias: Todas las anteriores
+   - **Fecha de completado**: 2 de agosto de 2025
 
 ## 📁 Archivos a Modificar
 
@@ -68,11 +69,11 @@
 ✅ Día 1.5: Tarea 2 (Modelo) - COMPLETADA
 ✅ Día 2.5: Tarea 3 (Controlador) - COMPLETADA
 ✅ Día 4: Tarea 4 (Panel Admin) - COMPLETADA
-Día 5: Tarea 5 (Diseño Tarjetas)
+✅ Día 5: Tarea 5 (Diseño Tarjetas) - COMPLETADA
 ```
 
 **Total**: 5 días  
-**Progreso**: 4/5 tareas completadas (80%)
+**Progreso**: 5/5 tareas completadas (100%)
 
 ## 🔍 Criterios de Aceptación
 
@@ -80,10 +81,10 @@ Día 5: Tarea 5 (Diseño Tarjetas)
 - ✅ Modelo actualizado con nuevos campos
 - ✅ Controlador maneja nuevos campos
 - ✅ Panel de administración incluye nuevos campos
-- [ ] Tarjetas rediseñadas con Tailwind CSS
-- [ ] Botones aparecen condicionalmente
-- [ ] Diseño responsive
-- [ ] Sin regresiones en funcionalidad existente
+- ✅ Tarjetas rediseñadas con Tailwind CSS
+- ✅ Botones aparecen condicionalmente
+- ✅ Diseño responsive
+- ✅ Sin regresiones en funcionalidad existente
 
 ## 👥 Responsables
 

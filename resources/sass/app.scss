@@ -1,4 +1,7 @@
 @import "animations";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
     --primary-color: #0d0c0c;
