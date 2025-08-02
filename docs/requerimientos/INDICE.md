@@ -15,10 +15,11 @@
    - Dependencias: Ninguna
    - **Fecha de completado**: 2 de agosto de 2025
 
-2. **[Tarea 2: Modelo Portfolio](tarea-02-modelo-portfolio.md)**
+2. ✅ **[Tarea 2: Modelo Portfolio](tarea-02-modelo-portfolio.md)** - **COMPLETADA**
    - Actualizar array `$fillable` del modelo
    - Estimación: 0.5 días
    - Dependencias: Tarea 1
+   - **Fecha de completado**: 2 de agosto de 2025
 
 3. **[Tarea 3: Controlador](tarea-03-controlador.md)**
    - Actualizar métodos `store()` y `update()`
@@ -43,7 +44,7 @@
 - ✅ `database/migrations/2025_08_02_215524_add_description_and_github_to_portfolios_table.php` (completado)
 
 ### Backend
-- `app/Models/Portfolio.php`
+- ✅ `app/Models/Portfolio.php` (completado)
 - `app/Http/Controllers/PortfolioController.php`
 
 ### Frontend
@@ -62,19 +63,19 @@
 
 ```
 ✅ Día 1: Tarea 1 (Base de Datos) - COMPLETADA
-Día 1.5: Tarea 2 (Modelo)
+✅ Día 1.5: Tarea 2 (Modelo) - COMPLETADA
 Día 2.5: Tarea 3 (Controlador)
 Día 4: Tarea 4 (Panel Admin)
 Día 5: Tarea 5 (Diseño Tarjetas)
 ```
 
 **Total**: 5 días  
-**Progreso**: 1/5 tareas completadas (20%)
+**Progreso**: 2/5 tareas completadas (40%)
 
 ## 🔍 Criterios de Aceptación
 
 - ✅ Migraciones ejecutadas correctamente
-- [ ] Modelo actualizado con nuevos campos
+- ✅ Modelo actualizado con nuevos campos
 - [ ] Controlador maneja nuevos campos
 - [ ] Panel de administración incluye nuevos campos
 - [ ] Tarjetas rediseñadas con Tailwind CSS
