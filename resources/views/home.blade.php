@@ -111,7 +111,7 @@
                             <div class="image">
                                 <img src="{{$skill->image}}" alt="{{$skill->name}}">
                             </div>
-                            <div class="name">
+                            <div class="name text-xs">
                                 {{ Str::upper($skill->name) }}
                             </div>
                         </div>
