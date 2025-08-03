@@ -56,7 +56,8 @@ export default {
 
             for (const mykey of Object.keys(this.item)) {
                 if (
-                    this.item[mykey] &&
+                    this.item[mykey] !== null &&
+                    this.item[mykey] !== undefined &&
                     !["id", "user_id", "created_at", "updated_at"].includes(
                         mykey
                     )
@@ -90,8 +91,17 @@ export default {
                     msg = "updated";
                 }
 
+                // Resetear el formulario pero mantener valores por defecto
                 for (const mykey of Object.keys(this.item)) {
-                    this.item[mykey] = null;
+                    if (mykey === 'target') {
+                        this.item[mykey] = '_blank';
+                    } else if (mykey === 'category_id') {
+                        this.item[mykey] = '1';
+                    } else if (mykey === 'skills') {
+                        this.item[mykey] = [];
+                    } else {
+                        this.item[mykey] = null;
+                    }
                 }
 
                 await this.getItems();
@@ -132,10 +142,23 @@ export default {
                 });
         },
         changeAction() {
-            for (const mykey of Object.keys(this.item)) {
-                this.item[mykey] = null;
+            if (this.action == "get") {
+                // Al cambiar a modo create, resetear el formulario pero mantener valores por defecto
+                for (const mykey of Object.keys(this.item)) {
+                    if (mykey === 'target') {
+                        this.item[mykey] = '_blank';
+                    } else if (mykey === 'category_id') {
+                        this.item[mykey] = '1';
+                    } else if (mykey === 'skills') {
+                        this.item[mykey] = [];
+                    } else {
+                        this.item[mykey] = null;
+                    }
+                }
+                this.action = "create";
+            } else {
+                this.action = "get";
             }
-            this.action = this.action == "get" ? "create" : "get";
         },
     },
     watch: {

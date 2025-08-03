@@ -145,25 +145,47 @@
                         <div class="card-item">
                             <img src="{{$portfolio->image}}" alt="{{$portfolio->title}}">
                             <div class="card-item-content">
-                                <h3>{{$portfolio->title}}</h3>
+                                <!-- Header con título y categoría -->
+                                <div class="card-header">
+                                    <h3 class="card-title">{{$portfolio->title}}</h3>
+                                    @if($portfolio->category)
+                                    <span class="card-category">{{$portfolio->category->name}}</span>
+                                    @endif
+                                </div>
                                 
+                                <!-- Descripción -->
                                 @if($portfolio->description)
-                                <p>{{$portfolio->description}}</p>
+                                <div class="card-description">
+                                    <p>{{$portfolio->description}}</p>
+                                </div>
                                 @endif
                                 
-                                <ul>
-                                    @foreach ($portfolio->skills as $skill)
-                                    <li>{{$skill->name}}</li>
-                                    @endforeach
-                                </ul>
+                                <!-- Skills con mejor diseño -->
+                                @if($portfolio->skills->count() > 0)
+                                <div class="card-skills">
+                                    <!-- <h4>Technologies</h4> -->
+                                    <div class="skills-grid">
+                                        @foreach ($portfolio->skills as $skill)
+                                        <span class="skill-tag">{{$skill->name}}</span>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                @endif
                                 
-                                <div>
+                                <!-- Botones con mejor diseño -->
+                                <div class="card-actions">
                                     @if($portfolio->link && $portfolio->link !== '#')
-                                    <a href="{{$portfolio->link}}" target="{{$portfolio->target}}">View</a>
+                                    <a href="{{$portfolio->link}}" target="{{$portfolio->target}}" class="btn btn-primary">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        View Project
+                                    </a>
                                     @endif
                                     
                                     @if($portfolio->github_repo)
-                                    <a href="{{$portfolio->github_repo}}" target="_blank">GitHub</a>
+                                    <a href="{{$portfolio->github_repo}}" target="_blank" class="btn btn-secondary">
+                                        <i class="fab fa-github"></i>
+                                        View Code
+                                    </a>
                                     @endif
                                 </div>
                             </div>
@@ -181,9 +203,9 @@
                 <div class="main-area">
                     <div class="contact-info">
                         <div class="contact-info-content">
-                            <i class="fas fa-mobile-alt"></i>
+                            <span class="iconify" data-icon="mdi:whatsapp" data-width="40" data-height="40"></span>
                             <div class="contact-info-text">
-                                <div class="info-title">phone</div>
+                                <div class="info-title">Whatsapp</div>
                                 <div class="info-text">{{$user->mobile}}</div>
                             </div>
                         </div>

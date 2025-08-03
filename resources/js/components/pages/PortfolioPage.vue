@@ -10,7 +10,14 @@ export default {
         CustomForm,
     },
     mounted() {
-        console.log(this.$refs.editorComponent);
+        this.$nextTick(() => {
+            if (this.$refs.editorComponent) {
+                // Asegurar que los valores iniciales se establezcan correctamente
+                this.$refs.editorComponent.item.category_id = this.portfolio.category_id;
+                this.$refs.editorComponent.item.target = this.portfolio.target;
+                this.$refs.editorComponent.item.skills = this.portfolio.skills;
+            }
+        });
     },
     data() {
         return {
@@ -21,7 +28,6 @@ export default {
                 description: "", // NUEVO: Campo de descripción
                 link: "",
                 github_repo: "", // NUEVO: Campo de repositorio GitHub
-                target: "",
                 image: null,
                 url_image: null,
                 target: "_blank",
@@ -47,9 +53,15 @@ export default {
         };
     },
     watch: {
-        portfolio(newValue) {
-            this.$refs.editorComponent.item.category_id = newValue.category_id;
-            this.$refs.editorComponent.item.skills = newValue.skills;
+        portfolio: {
+            handler(newValue) {
+                if (this.$refs.editorComponent) {
+                    this.$refs.editorComponent.item.category_id = newValue.category_id;
+                    this.$refs.editorComponent.item.target = newValue.target;
+                    this.$refs.editorComponent.item.skills = newValue.skills;
+                }
+            },
+            deep: true
         },
     },
 };
