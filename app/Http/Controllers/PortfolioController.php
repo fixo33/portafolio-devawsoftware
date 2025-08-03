@@ -88,17 +88,33 @@ class PortfolioController extends Controller
         $portfolio = new Portfolio($request->all());
         $portfolio->user_id = auth()->user()->id;
 
-        if (!$request->catetory_id) {
+        if (!$request->category_id) {
             $portfolio->category_id = 1;
         }
 
         if ($request->file('image')) {
-            $file = $request->file('image');
-            $name = 'mp_'.time().'.'.$file->getClientOriginalExtension();
-            $path = public_path().'/images/portfolio/';
-            $file->move($path, $name);
-
-            $portfolio->image = $name;
+            try {
+                $file = $request->file('image');
+                $name = 'mp_'.time().'.'.$file->getClientOriginalExtension();
+                $path = public_path().'/images/portfolio/';
+                
+                // Verificar que el directorio existe y es escribible
+                if (!is_dir($path)) {
+                    mkdir($path, 0755, true);
+                }
+                
+                if (!is_writable($path)) {
+                    throw new \Exception('El directorio de imágenes no es escribible');
+                }
+                
+                $file->move($path, $name);
+                $portfolio->image = $name;
+            } catch (\Exception $e) {
+                \Log::error('Error al subir imagen: ' . $e->getMessage());
+                return response()->json([
+                    'message' => 'Error al subir la imagen: ' . $e->getMessage()
+                ], 500);
+            }
         }
 
         $portfolio->save();
@@ -185,17 +201,33 @@ class PortfolioController extends Controller
         }
 
         if ($request->file('image')) {
-            if(file_exists($full_path) && $portfolio->image) {
-                unlink($full_path);
+            try {
+                if(file_exists($full_path) && $portfolio->image) {
+                    unlink($full_path);
+                }
+
+                $file = $request->file('image');
+                $name = 'mp_'.time().'.'.$file->getClientOriginalExtension();
+                $path = public_path().'/images/portfolio/';
+                
+                // Verificar que el directorio existe y es escribible
+                if (!is_dir($path)) {
+                    mkdir($path, 0755, true);
+                }
+                
+                if (!is_writable($path)) {
+                    throw new \Exception('El directorio de imágenes no es escribible');
+                }
+                
+                $file->move($path, $name);
+                $portfolio->image = $name;
+                $portfolio->save();
+            } catch (\Exception $e) {
+                \Log::error('Error al subir imagen: ' . $e->getMessage());
+                return response()->json([
+                    'message' => 'Error al subir la imagen: ' . $e->getMessage()
+                ], 500);
             }
-
-            $file = $request->file('image');
-            $name = 'mp_'.time().'.'.$file->getClientOriginalExtension();
-            $path = public_path().'/images/portfolio/';
-            $file->move($path, $name);
-
-            $portfolio->image = $name;
-            $portfolio->save();
         }
 
         return response()->json([
