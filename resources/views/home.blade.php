@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Portfolio</title>
-    <link rel="stylesheet" href="{{asset('css/app.css')}}">
-    <link rel="stylesheet" href="{{asset('css/styles.css')}}">
+    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <link rel="stylesheet" href="{{asset('vendor/fontawesome-free/css/all.min.css')}}">
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
     <style>
@@ -24,19 +23,6 @@
             justify-content: center;
             margin: auto;
             width: 80%;
-        }
-        .card-skill {
-            /* flex-direction: row;
-            width: var(--square-size);
-            height: var(--square-size);
-            margin: 7px;
-            text-align: center;
-            background-color: var(--secondary-color);
-            box-shadow: var(--third-color) 0px 10px 20px;
-            color: var(--fifth-color);
-            border-radius: 10px;
-            padding: 20px; */
-            /* align-content: space-around; */
         }
     </style>
 </head>
@@ -261,7 +247,7 @@
     <script src="{{ asset('js/jquery.js')}}"></script>
     <script src="{{ asset("js/particles/particles.min.js")}}"></script>
     <script src="{{ asset("js/blast.js")}}"></script>
-    <script src="{{ asset("js/frontend.js")}}"></script>
+    <script src="{{ mix("js/frontend.js")}}"></script>
     <script>
         /* particlesJS.load(@dom-id, @path-json, @callback (optional)); */
         particlesJS.load('particle', '{{ asset('js/particles/particles.json') }}', function() {

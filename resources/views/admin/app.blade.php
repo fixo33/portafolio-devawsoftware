@@ -17,6 +17,6 @@
 
 @section('js')
     {{-- <script> console.log('Hi!'); </script> --}}
-    <script type="module" src="{{ asset('js/app.js') }}" defer></script>
+            <script type="module" src="{{ mix('js/app.js') }}" defer></script>
 @stop
 
